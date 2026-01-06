@@ -47,12 +47,12 @@ const Contact = () => {
               <Heart className="h-4 w-4 text-primary fill-primary" />
               <span className="text-sm font-medium">Get in Touch</span>
             </span>
-            <h1 className="font-heading text-4xl md:text-5xl font-bold mb-6">
+            <h1 className="font-heading text-4xl md:text-5xl max-[426px]:text-3xl max-[376px]:text-2xl max-[321px]:text-xl font-bold mb-6 max-[426px]:mb-4">
               We'd Love to{' '}
               <span className="text-gradient-romantic">Hear</span>
               {' '}From You
             </h1>
-            <p className="text-lg text-muted-foreground">
+            <p className="text-lg max-[376px]:text-base max-[321px]:text-sm text-muted-foreground">
               Have questions about our candles or need help with an order? 
               Our team is here to help make your experience magical.
             </p>
@@ -102,8 +102,8 @@ const Contact = () => {
                       <item.icon className="h-5 w-5 text-primary" />
                     </div>
                     <div>
-                      <h3 className="font-heading font-semibold mb-1">{item.title}</h3>
-                      <p className="text-muted-foreground">{item.content}</p>
+                      <h3 className="font-heading font-semibold mb-1 max-[376px]:text-base">{item.title}</h3>
+                      <p className="text-muted-foreground max-[376px]:text-sm">{item.content}</p>
                     </div>
                   </div>
                 ))}
@@ -117,7 +117,7 @@ const Contact = () => {
 
             {/* Contact Form */}
             <div className="animate-slide-right">
-              <div className="bg-card p-8 md:p-10 rounded-2xl shadow-card">
+              <div className="bg-card p-8 md:p-10 max-[376px]:p-6 max-[321px]:p-4 rounded-2xl shadow-card">
                 <h2 className="font-heading text-2xl md:text-3xl font-bold mb-6">
                   Send Us a Message
                 </h2>

@@ -29,12 +29,12 @@ const Candles = () => {
       <section className="pt-24 md:pt-32 pb-12 bg-soft">
         <div className="container mx-auto px-4">
           <div className="text-center max-w-3xl mx-auto animate-fade-up">
-            <h1 className="font-heading text-4xl md:text-5xl font-bold mb-6">
+            <h1 className="font-heading text-4xl md:text-5xl max-[426px]:text-3xl max-[321px]:text-2xl font-bold mb-6 max-[426px]:mb-4">
               Our{' '}
               <span className="text-gradient-romantic">Candle</span>
               {' '}Collection
             </h1>
-            <p className="text-lg text-muted-foreground">
+            <p className="text-lg max-[321px]:text-base text-muted-foreground">
               Discover our handcrafted collection of romantic candles, 
               each designed to create the perfect ambiance for your special moments.
             </p>

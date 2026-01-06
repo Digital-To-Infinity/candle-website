@@ -42,17 +42,21 @@ const ProductDetail = () => {
     }
   };
 
-  const relatedProducts = products.filter(p => p.category === product.category && p.id !== product.id).slice(0, 3);
+  // Get random related products
+  const relatedProducts = products
+    .filter(p => p.id !== product.id)
+    .sort(() => 0.5 - Math.random())
+    .slice(0, 3);
 
   return (
     <div className="min-h-screen bg-background">
       <Navbar />
-      
+
       <main className="pt-24 pb-16">
         {/* Breadcrumb */}
         <div className="container mx-auto px-4 mb-8">
-          <Link 
-            to="/candles" 
+          <Link
+            to="/candles"
             className="inline-flex items-center text-muted-foreground hover:text-primary transition-colors"
           >
             <ArrowLeft className="h-4 w-4 mr-2" />
@@ -72,21 +76,20 @@ const ProductDetail = () => {
                   className="w-full aspect-square object-cover"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-foreground/10 to-transparent" />
-                
+
                 {/* Wishlist Button */}
                 <button
                   onClick={handleWishlistToggle}
-                  className={`absolute top-6 right-6 p-3 rounded-full backdrop-blur-sm transition-all duration-300 ${
-                    isInWishlist(product.id)
+                  className={`absolute top-6 max-[376px]:top-2 right-6 max-[376px]:right-2 p-3 max-[376px]:p-2.5 rounded-full backdrop-blur-sm transition-all duration-300 ${isInWishlist(product.id)
                       ? 'bg-primary text-primary-foreground shadow-glow'
                       : 'bg-background/80 text-foreground hover:bg-primary hover:text-primary-foreground'
-                  }`}
+                    }`}
                 >
-                  <Heart className={`h-6 w-6 ${isInWishlist(product.id) ? 'fill-current' : ''}`} />
+                  <Heart className={`h-6 max-[376px]:h-4 w-6 max-[376px]:w-4 ${isInWishlist(product.id) ? 'fill-current' : ''}`} />
                 </button>
 
                 {/* Category Badge */}
-                <div className="absolute top-6 left-6 px-4 py-2 rounded-full bg-background/80 backdrop-blur-sm">
+                <div className="flex items-center justify-center absolute top-6 max-[376px]:top-2 left-6 max-[376px]:left-2 px-4 max-[376px]:px-3 py-2 max-[376px]:py-1 rounded-full bg-background/80 backdrop-blur-sm">
                   <span className="text-sm font-medium text-primary">{product.category}</span>
                 </div>
               </div>
@@ -97,11 +100,11 @@ const ProductDetail = () => {
               <span className="inline-block px-4 py-1 rounded-full bg-primary/10 text-primary text-sm font-medium mb-4">
                 Valentine's Collection
               </span>
-              
-              <h1 className="font-heading text-4xl md:text-5xl font-bold text-foreground mb-4">
+
+              <h1 className="font-heading text-4xl md:text-5xl max-[376px]:text-3xl font-bold text-foreground mb-4">
                 {product.name}
               </h1>
-              
+
               <div className="flex items-center gap-4 mb-6">
                 <span className="text-3xl font-heading font-bold text-primary">
                   ${product.price.toFixed(2)}
@@ -110,23 +113,23 @@ const ProductDetail = () => {
                 <span className="text-muted-foreground">{product.size}</span>
               </div>
 
-              <p className="text-lg text-muted-foreground leading-relaxed mb-8">
+              <p className="text-lg max-[376px]:text-base text-muted-foreground leading-relaxed mb-8">
                 {product.description}
               </p>
 
               {/* Features */}
               <div className="grid grid-cols-3 gap-4 mb-8">
-                <div className="text-center p-4 rounded-xl bg-secondary/50">
+                <div className="text-center p-4 max-[376px]:px-2 max-[321px]:px-1 rounded-xl bg-secondary/50">
                   <Sparkles className="h-6 w-6 text-accent mx-auto mb-2" />
-                  <span className="text-sm text-muted-foreground">Hand-poured</span>
+                  <span className="text-sm max-[321px]:text-xs text-muted-foreground">Hand-poured</span>
                 </div>
-                <div className="text-center p-4 rounded-xl bg-secondary/50">
+                <div className="text-center p-4 max-[376px]:px-2 max-[321px]:px-1 rounded-xl bg-secondary/50">
                   <Clock className="h-6 w-6 text-accent mx-auto mb-2" />
-                  <span className="text-sm text-muted-foreground">50+ Hours</span>
+                  <span className="text-sm max-[321px]:text-xs text-muted-foreground">50+ Hours</span>
                 </div>
-                <div className="text-center p-4 rounded-xl bg-secondary/50">
+                <div className="text-center p-4 max-[376px]:px-2 max-[321px]:px-1 rounded-xl bg-secondary/50">
                   <Flame className="h-6 w-6 text-accent mx-auto mb-2" />
-                  <span className="text-sm text-muted-foreground">Clean Burn</span>
+                  <span className="text-sm max-[321px]:text-xs text-muted-foreground">Clean Burn</span>
                 </div>
               </div>
 
@@ -175,8 +178,8 @@ const ProductDetail = () => {
             </h2>
             <div className="grid md:grid-cols-3 gap-8">
               {relatedProducts.map((relatedProduct, index) => (
-                <Link 
-                  key={relatedProduct.id} 
+                <Link
+                  key={relatedProduct.id}
                   to={`/candles/${relatedProduct.id}`}
                   className="group animate-fade-up"
                   style={{ animationDelay: `${index * 0.1}s` }}

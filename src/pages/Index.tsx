@@ -34,26 +34,26 @@ const Index = () => {
               <span className="text-sm font-medium">Valentine's Day Collection 2024</span>
             </div>
 
-            <h1 className="font-heading text-4xl md:text-6xl lg:text-7xl font-bold leading-tight mb-6 animate-fade-up" style={{ animationDelay: '100ms' }}>
+            <h1 className="font-heading text-4xl md:text-6xl lg:text-7xl max-[376px]:text-3xl max-[321px]:text-2xl font-bold leading-tight mb-6 max-[376px]:mb-2 animate-fade-up" style={{ animationDelay: '100ms' }}>
               Light Up Your{' '}
               <span className="text-gradient-romantic">Romance</span>
             </h1>
 
-            <p className="text-lg md:text-xl text-muted-foreground leading-relaxed mb-8 animate-fade-up" style={{ animationDelay: '200ms' }}>
-              Handcrafted with love, our romantic candle collection sets the perfect 
-              ambiance for unforgettable Valentine's moments. Each candle tells a 
+            <p className="text-lg md:text-xl max-[376px]:text-base text-muted-foreground leading-relaxed mb-8 animate-fade-up" style={{ animationDelay: '200ms' }}>
+              Handcrafted with love, our romantic candle collection sets the perfect
+              ambiance for unforgettable Valentine's moments. Each candle tells a
               story of passion and devotion.
             </p>
 
-            <div className="flex flex-col sm:flex-row gap-4 animate-fade-up" style={{ animationDelay: '300ms' }}>
+            <div className="flex flex-col sm:flex-row sm:w-full gap-4 animate-fade-up" style={{ animationDelay: '300ms' }}>
               <Link to="/candles">
-                <Button variant="hero" size="xl">
+                <Button variant="hero" size="xl" className='w-full'>
                   Shop Collection
                   <ArrowRight className="h-5 w-5 ml-2" />
                 </Button>
               </Link>
               <Link to="/about">
-                <Button variant="outline" size="xl">
+                <Button variant="outline" size="xl" className='w-full'>
                   Our Story
                 </Button>
               </Link>
@@ -127,12 +127,12 @@ const Index = () => {
       <section className="py-20">
         <div className="container mx-auto px-4">
           <div className="text-center mb-12">
-            <h2 className="font-heading text-3xl md:text-4xl font-bold mb-4">
+            <h2 className="font-heading text-3xl md:text-4xl max-[376px]:text-2xl max-[321px]:text-xl font-bold mb-4 max-[376px]:mb-2">
               Best Sellers for{' '}
               <span className="text-gradient-romantic">Valentine's</span>
             </h2>
-            <p className="text-muted-foreground max-w-2xl mx-auto">
-              Discover our most loved romantic candles, perfect for creating 
+            <p className="text-muted-foreground max-w-2xl mx-auto max-[376px]:text-base max-[321px]:text-sm">
+              Discover our most loved romantic candles, perfect for creating
               intimate moments with your special someone.
             </p>
           </div>
@@ -181,11 +181,11 @@ const Index = () => {
         <div className="container mx-auto px-4 relative z-10">
           <div className="max-w-3xl mx-auto text-center">
             <Heart className="h-12 w-12 text-primary mx-auto mb-6 animate-heart-beat fill-primary" />
-            <h2 className="font-heading text-3xl md:text-5xl font-bold mb-6">
+            <h2 className="font-heading text-3xl md:text-5xl max-[321px]:text-2xl font-bold mb-6 max-[320px]:mb-4">
               Make This Valentine's Day Unforgettable
             </h2>
-            <p className="text-lg text-muted-foreground mb-8 max-w-xl mx-auto">
-              Order before February 10th for guaranteed delivery. 
+            <p className="text-lg max-[320px]:text-base text-muted-foreground mb-8 max-[320px]:mb-4 max-w-xl mx-auto">
+              Order before February 10th for guaranteed delivery.
               Free gift wrapping on all orders over $50.
             </p>
             <Link to="/candles">

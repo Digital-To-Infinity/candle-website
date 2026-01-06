@@ -3,9 +3,6 @@ import { Link, useLocation } from 'react-router-dom';
 import { Heart, ShoppingBag, Menu, X } from 'lucide-react';
 import { useCart } from '@/context/CartContext';
 import { Button } from '@/components/ui/button';
-import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from '@/components/ui/sheet';
-import CartDrawer from './CartDrawer';
-import WishlistDrawer from './WishlistDrawer';
 
 const Navbar = () => {
   const { cartCount, wishlistCount } = useCart();
@@ -16,7 +13,6 @@ const Navbar = () => {
     { name: 'Home', path: '/' },
     { name: 'About', path: '/about' },
     { name: 'Candles', path: '/candles' },
-    { name: 'Contact', path: '/contact' },
   ];
 
   const isActive = (path: string) => location.pathname === path;
@@ -41,11 +37,10 @@ const Navbar = () => {
               <Link
                 key={link.path}
                 to={link.path}
-                className={`relative font-medium transition-colors duration-300 ${
-                  isActive(link.path)
-                    ? 'text-primary'
-                    : 'text-foreground hover:text-primary'
-                }`}
+                className={`relative font-medium transition-colors duration-300 ${isActive(link.path)
+                  ? 'text-primary'
+                  : 'text-foreground hover:text-primary'
+                  }`}
               >
                 {link.name}
                 {isActive(link.path) && (
@@ -56,50 +51,40 @@ const Navbar = () => {
           </div>
 
           {/* Cart & Wishlist */}
-          <div className="flex items-center gap-2 md:gap-4">
-            <Sheet>
-              <SheetTrigger asChild>
-                <Button variant="ghost" size="icon" className="relative">
-                  <Heart className="h-5 w-5" />
-                  {wishlistCount > 0 && (
-                    <span className="absolute -top-1 -right-1 h-5 w-5 bg-primary text-primary-foreground text-xs rounded-full flex items-center justify-center animate-scale-in">
-                      {wishlistCount}
-                    </span>
-                  )}
-                </Button>
-              </SheetTrigger>
-              <SheetContent>
-                <SheetHeader>
-                  <SheetTitle className="font-heading text-xl">Your Wishlist</SheetTitle>
-                </SheetHeader>
-                <WishlistDrawer />
-              </SheetContent>
-            </Sheet>
+          <div className="flex items-center gap-1 md:gap-2">
+            <Link to="/wishlist">
+              <Button variant="ghost" size="icon" className="relative">
+                <Heart className="h-5 w-5" />
+                {wishlistCount > 0 && (
+                  <span className="absolute -top-1 -right-1 h-5 w-5 bg-primary text-primary-foreground text-xs rounded-full flex items-center justify-center animate-scale-in">
+                    {wishlistCount}
+                  </span>
+                )}
+              </Button>
+            </Link>
 
-            <Sheet>
-              <SheetTrigger asChild>
-                <Button variant="ghost" size="icon" className="relative">
-                  <ShoppingBag className="h-5 w-5" />
-                  {cartCount > 0 && (
-                    <span className="absolute -top-1 -right-1 h-5 w-5 bg-primary text-primary-foreground text-xs rounded-full flex items-center justify-center animate-scale-in">
-                      {cartCount}
-                    </span>
-                  )}
-                </Button>
-              </SheetTrigger>
-              <SheetContent>
-                <SheetHeader>
-                  <SheetTitle className="font-heading text-xl">Shopping Cart</SheetTitle>
-                </SheetHeader>
-                <CartDrawer />
-              </SheetContent>
-            </Sheet>
+            <Link to="/cart">
+              <Button variant="ghost" size="icon" className="relative">
+                <ShoppingBag className="h-5 w-5" />
+                {cartCount > 0 && (
+                  <span className="absolute -top-1 -right-1 h-5 w-5 bg-primary text-primary-foreground text-xs rounded-full flex items-center justify-center animate-scale-in">
+                    {cartCount}
+                  </span>
+                )}
+              </Button>
+            </Link>
 
             {/* Mobile Menu Button */}
+            <Link to="/contact" className="hidden md:block ml-4">
+              <Button variant="default" className="font-heading tracking-wide">
+                Contact
+              </Button>
+            </Link>
+
             <Button
               variant="ghost"
               size="icon"
-              className="md:hidden"
+              className="md:hidden ml-2"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             >
               {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
@@ -116,15 +101,24 @@ const Navbar = () => {
                   key={link.path}
                   to={link.path}
                   onClick={() => setMobileMenuOpen(false)}
-                  className={`font-medium transition-colors duration-300 py-2 ${
-                    isActive(link.path)
-                      ? 'text-primary'
-                      : 'text-foreground hover:text-primary'
-                  }`}
+                  className={`font-medium transition-colors duration-300 py-2 ${isActive(link.path)
+                    ? 'text-primary'
+                    : 'text-foreground hover:text-primary'
+                    }`}
                 >
                   {link.name}
                 </Link>
               ))}
+              <Link
+                to="/contact"
+                onClick={() => setMobileMenuOpen(false)}
+                className={`font-medium transition-colors duration-300 py-2 ${isActive('/contact')
+                  ? 'text-primary'
+                  : 'text-foreground hover:text-primary'
+                  }`}
+              >
+                Contact
+              </Link>
             </div>
           </div>
         )}

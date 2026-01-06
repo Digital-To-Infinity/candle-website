@@ -17,13 +17,13 @@ const About = () => {
                 <Heart className="h-4 w-4 text-primary fill-primary" />
                 <span className="text-sm font-medium">Our Story</span>
               </span>
-              <h1 className="font-heading text-4xl md:text-5xl lg:text-6xl font-bold leading-tight mb-6">
+              <h1 className="font-heading text-4xl md:text-5xl lg:text-6xl max-[376px]:text-3xl max-[321px]:text-2xl font-bold leading-tight mb-6 max-[426px]:mb-4">
                 Crafting{' '}
                 <span className="text-gradient-romantic">Romance</span>
                 <br />
                 One Candle at a Time
               </h1>
-              <p className="text-lg text-muted-foreground leading-relaxed">
+              <p className="text-lg max-[376px]:text-base text-muted-foreground leading-relaxed">
                 Lumière was born from a simple belief: every moment of love deserves 
                 to be illuminated. Our journey began in a small workshop where passion 
                 for craftsmanship met the art of fragrance.

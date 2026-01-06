@@ -52,7 +52,7 @@ const ProductCard = ({ product }: ProductCardProps) => {
       </button>
 
       {/* Quick Add Button */}
-      <div className="absolute bottom-[calc(50%+1rem)] left-4 right-4 translate-y-4 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-300 z-10">
+      <div className="absolute bottom-[calc(35%+1rem)] left-4 right-4 translate-y-4 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-300 z-10">
         <Button
           variant="romantic"
           className="w-full"

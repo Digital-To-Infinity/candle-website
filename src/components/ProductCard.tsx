@@ -1,4 +1,5 @@
 import { Heart, ShoppingBag } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import { useCart, Product } from '@/context/CartContext';
 import { toast } from 'sonner';
@@ -28,7 +29,7 @@ const ProductCard = ({ product }: ProductCardProps) => {
   return (
     <div className="group bg-card rounded-2xl overflow-hidden shadow-card hover-lift">
       {/* Image Container */}
-      <div className="relative aspect-square overflow-hidden">
+      <Link to={`/candles/${product.id}`} className="block relative aspect-square overflow-hidden">
         <img
           src={product.image}
           alt={product.name}
@@ -36,34 +37,34 @@ const ProductCard = ({ product }: ProductCardProps) => {
         />
         {/* Overlay */}
         <div className="absolute inset-0 bg-gradient-to-t from-foreground/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+      </Link>
         
-        {/* Wishlist Button */}
-        <button
-          onClick={handleWishlistToggle}
-          className={`absolute top-4 right-4 p-2 rounded-full backdrop-blur-sm transition-all duration-300 ${
-            isInWishlist(product.id)
-              ? 'bg-primary text-primary-foreground'
-              : 'bg-background/80 text-foreground hover:bg-primary hover:text-primary-foreground'
-          }`}
-        >
-          <Heart className={`h-5 w-5 ${isInWishlist(product.id) ? 'fill-current' : ''}`} />
-        </button>
+      {/* Wishlist Button */}
+      <button
+        onClick={handleWishlistToggle}
+        className={`absolute top-4 right-4 p-2 rounded-full backdrop-blur-sm transition-all duration-300 z-10 ${
+          isInWishlist(product.id)
+            ? 'bg-primary text-primary-foreground'
+            : 'bg-background/80 text-foreground hover:bg-primary hover:text-primary-foreground'
+        }`}
+      >
+        <Heart className={`h-5 w-5 ${isInWishlist(product.id) ? 'fill-current' : ''}`} />
+      </button>
 
-        {/* Quick Add Button */}
-        <div className="absolute bottom-4 left-4 right-4 translate-y-4 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-300">
-          <Button
-            variant="romantic"
-            className="w-full"
-            onClick={handleAddToCart}
-          >
-            <ShoppingBag className="h-4 w-4 mr-2" />
-            Add to Cart
-          </Button>
-        </div>
+      {/* Quick Add Button */}
+      <div className="absolute bottom-[calc(50%+1rem)] left-4 right-4 translate-y-4 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-300 z-10">
+        <Button
+          variant="romantic"
+          className="w-full"
+          onClick={handleAddToCart}
+        >
+          <ShoppingBag className="h-4 w-4 mr-2" />
+          Add to Cart
+        </Button>
       </div>
 
       {/* Content */}
-      <div className="p-5">
+      <Link to={`/candles/${product.id}`} className="block p-5">
         <span className="text-xs uppercase tracking-wider text-muted-foreground">
           {product.category}
         </span>
@@ -81,7 +82,7 @@ const ProductCard = ({ product }: ProductCardProps) => {
             {product.size}
           </span>
         </div>
-      </div>
+      </Link>
     </div>
   );
 };
